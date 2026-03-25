@@ -1,0 +1,89 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Auto-History Hub API",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": "Application root"
+        }
+    ],
+    "paths": {
+        "/api/v1/search/vehicle": {
+            "post": {
+                "tags": [
+                    "Vehicle"
+                ],
+                "summary": "Search vehicle by VIN or plate",
+                "description": "Returns a full vehicle report. Exactly one of `vin` or `plate_number` should be supplied (both may be sent; VIN is matched first). Requires `Authorization: Bearer {token}` or Sanctum session.",
+                "operationId": "searchVehicle",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "vin": {
+                                        "type": "string",
+                                        "example": "WBA3A5C50EK123456",
+                                        "nullable": true
+                                    },
+                                    "plate_number": {
+                                        "type": "string",
+                                        "example": "AB123CD",
+                                        "nullable": true
+                                    },
+                                    "current_odometer": {
+                                        "type": "integer",
+                                        "example": 150000,
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Vehicle report JSON"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "User has no company"
+                    },
+                    "404": {
+                        "description": "Vehicle not found"
+                    },
+                    "422": {
+                        "description": "Missing vin and plate_number, or validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "bearerFormat": "Sanctum",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Vehicle",
+            "description": "Vehicle"
+        }
+    ]
+}
