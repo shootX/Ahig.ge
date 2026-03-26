@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\ResolvesHubCompanyId;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Incident;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -13,9 +14,13 @@ class DashboardController extends Controller
 {
     use ResolvesHubCompanyId;
 
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request): View|RedirectResponse
     {
         $user = $request->user();
+        if ($user->isPlatformStaff()) {
+            return redirect()->route('search.index');
+        }
+
         $companyId = $this->resolveHubCompanyId($user);
 
         $monthlyLabels = [];

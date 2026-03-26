@@ -83,24 +83,16 @@
                 <div class="flex flex-col gap-4 xl:col-span-4">
                     <div class="hub-card p-5">
                         <h2 class="text-sm font-semibold text-slate-800">{{ __('hub.dashboard.quick_links') }}</h2>
-                        <p class="mt-1 text-xs text-slate-500">{{ __('hub.dashboard.card_vehicle_text') }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{{ __('hub.dashboard.card_hub_search_hint') }}</p>
                         <ul class="mt-4 space-y-2">
                             <li>
                                 <a href="{{ route('search.index') }}" class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-3 transition hover:border-blue-200 hover:bg-blue-50/60">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white">V</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-sm font-semibold text-slate-900">{{ __('hub.dashboard.card_vehicle_title') }}</span>
-                                        <span class="block truncate text-xs text-slate-500">{{ __('hub.nav.vehicle_search') }}</span>
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                     </span>
-                                    <svg class="h-5 w-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ route('search.index', ['tab' => 'person']) }}" class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-3 transition hover:border-blue-200 hover:bg-blue-50/60">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-700 text-sm font-bold text-white">P</span>
                                     <span class="min-w-0 flex-1">
-                                        <span class="block text-sm font-semibold text-slate-900">{{ __('hub.dashboard.card_person_title') }}</span>
-                                        <span class="block truncate text-xs text-slate-500">{{ __('hub.nav.person_search') }}</span>
+                                        <span class="block text-sm font-semibold text-slate-900">{{ __('hub.nav.hub_search') }}</span>
+                                        <span class="block truncate text-xs text-slate-500">{{ __('hub.search.subtitle') }}</span>
                                     </span>
                                     <svg class="h-5 w-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>

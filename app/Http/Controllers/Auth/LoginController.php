@@ -23,9 +23,23 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $user = Auth::user();
+            if ($user && ! $user->is_active) {
+                Auth::logout();
+
+                return back()->withErrors([
+                    'email' => __('hub.auth.account_inactive'),
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'));
+            $user = Auth::user();
+            $default = $user && $user->isPlatformStaff()
+                ? route('search.index')
+                : route('dashboard');
+
+            return redirect()->intended($default);
         }
 
         return back()->withErrors([

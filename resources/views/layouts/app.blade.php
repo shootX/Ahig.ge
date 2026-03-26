@@ -21,16 +21,25 @@
                 <p class="mt-1 text-xs text-blue-200/70">{{ __('hub.app.country') }}</p>
             </div>
             <nav class="flex-1 space-y-1.5 px-3 py-4 text-sm font-medium">
-                <a href="{{ route('dashboard') }}"
-                   class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.dashboard') }}</a>
-                <a href="{{ route('search.index') }}"
-                   class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('search.index') && request('tab') !== 'person' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.vehicle_search') }}</a>
-                <a href="{{ route('search.index', ['tab' => 'person']) }}"
-                   class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('search.index') && request('tab') === 'person' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.person_search') }}</a>
-                <a href="{{ route('billing.index') }}"
-                   class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('billing.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.billing') }}</a>
-                <a href="{{ route('settings.index') }}"
-                   class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('settings.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.settings') }}</a>
+                @if (auth()->user()->isPlatformStaff())
+                    <a href="{{ route('search.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('search.index') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.hub_search') }}</a>
+                    <a href="{{ route('admin.users.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('admin.users.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.users_list') }}</a>
+                    <a href="{{ route('billing.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('billing.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.billing') }}</a>
+                    <a href="{{ route('settings.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('settings.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.settings') }}</a>
+                @else
+                    <a href="{{ route('dashboard') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.dashboard') }}</a>
+                    <a href="{{ route('search.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('search.index') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.hub_search') }}</a>
+                    <a href="{{ route('billing.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('billing.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.billing') }}</a>
+                    <a href="{{ route('settings.index') }}"
+                       class="block rounded-2xl px-3 py-2.5 transition {{ request()->routeIs('settings.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ __('hub.nav.settings') }}</a>
+                @endif
             </nav>
             <div class="border-t border-white/10 p-4">
                 <form method="POST" action="{{ route('logout') }}">
@@ -80,6 +89,27 @@
             </header>
 
             <main class="flex-1 bg-gradient-to-br from-slate-50/80 via-transparent to-blue-50/30 p-6 lg:p-8">
+                @if (session('status'))
+                    <div class="mb-6 rounded-2xl border border-emerald-200/80 bg-emerald-50/90 px-4 py-3 text-sm font-medium text-emerald-900 shadow-sm backdrop-blur-sm">
+                        {{ session('status') }}
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="mb-6 rounded-2xl border border-red-200/80 bg-red-50/90 px-4 py-3 text-sm font-medium text-red-900 shadow-sm backdrop-blur-sm">
+                        {{ session('error') }}
+                    </div>
+                @endif
+                @if (auth()->check() && ! auth()->user()->hasVerifiedEmail())
+                    <div class="mb-6 flex flex-col gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+                        <span>{{ __('hub.register.verify_text') }}</span>
+                        <form method="POST" action="{{ route('verification.send') }}" class="shrink-0">
+                            @csrf
+                            <button type="submit" class="rounded-xl bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-500">
+                                {{ __('hub.register.verify_resend') }}
+                            </button>
+                        </form>
+                    </div>
+                @endif
                 @yield('content')
             </main>
         </div>

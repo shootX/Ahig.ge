@@ -9,6 +9,11 @@ class Company extends Model
 {
     protected $fillable = [
         'name',
+        'legal_name',
+        'identification_code',
+        'brand_name',
+        'legal_address',
+        'phone',
         'api_token',
         'api_endpoint',
         'status',

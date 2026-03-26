@@ -8,38 +8,18 @@
         <p class="mt-1 text-center text-sm text-slate-500">{{ __('hub.search.subtitle') }}</p>
 
         <div class="hub-card hub-card--lift mt-8 p-6 sm:p-8">
-            <div class="flex flex-wrap justify-center gap-2 rounded-2xl bg-slate-100/80 p-1.5 ring-1 ring-slate-200/60">
-                <button type="button"
-                        @click="searchType = 'vin'"
-                        :class="searchType === 'vin' ? 'bg-white text-blue-700 shadow-md shadow-blue-900/5 ring-1 ring-blue-100/80' : 'text-slate-600 hover:text-slate-900'"
-                        class="rounded-xl px-4 py-2 text-sm font-medium transition">
-                    {{ __('hub.search.by_vin') }}
-                </button>
-                <button type="button"
-                        @click="searchType = 'plate'"
-                        :class="searchType === 'plate' ? 'bg-white text-blue-700 shadow-md shadow-blue-900/5 ring-1 ring-blue-100/80' : 'text-slate-600 hover:text-slate-900'"
-                        class="rounded-xl px-4 py-2 text-sm font-medium transition">
-                    {{ __('hub.search.by_plate') }}
-                </button>
-                <button type="button"
-                        @click="searchType = 'person_id'"
-                        :class="searchType === 'person_id' ? 'bg-white text-blue-700 shadow-md shadow-blue-900/5 ring-1 ring-blue-100/80' : 'text-slate-600 hover:text-slate-900'"
-                        class="rounded-xl px-4 py-2 text-sm font-medium transition">
-                    {{ __('hub.search.by_person_id') }}
-                </button>
-            </div>
-
-            <div class="mt-8">
-                <label class="block text-sm font-medium text-slate-700" x-text="labelForType()"></label>
-                <div class="mt-2 flex flex-col gap-3 sm:flex-row">
-                    <input type="text" x-model="query"
+            <div class="mt-0">
+                <label class="block text-sm font-medium text-slate-700" x-text="unifiedLabel()"></label>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">{{ __('hub.search.hint_unified') }}</p>
+                <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+                    <input type="text" x-model="query" autocomplete="off"
                            class="block w-full flex-1 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3.5 text-lg shadow-sm backdrop-blur-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                           :placeholder="placeholderForType()"
+                           :placeholder="unifiedPlaceholder()"
                            @keydown.enter.prevent="performSearch()">
                     <button type="button"
                             @click="performSearch()"
                             :disabled="loading"
-                            class="inline-flex min-w-[8.5rem] items-center justify-center rounded-2xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
+                            class="inline-flex min-w-[8.5rem] shrink-0 items-center justify-center rounded-2xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">
                         <span x-text="loading ? strings.searching : strings.search_button"></span>
                     </button>
                 </div>

@@ -9,10 +9,18 @@
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ __('hub.billing.heading') }}</h1>
                 <p class="mt-1 text-slate-500">{{ __('hub.billing.subtitle') }}</p>
             </div>
-            <a href="{{ route('exports.master') }}"
-               class="inline-flex items-center rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-[0_4px_16px_rgba(37,99,235,0.06)] ring-1 ring-blue-100/30 backdrop-blur-sm hover:bg-blue-50/50 hover:text-blue-800">
-                {{ __('hub.billing.export_excel') }}
-            </a>
+            @if (auth()->user()->isPlatformStaff())
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('exports.test_data') }}"
+                   class="inline-flex items-center rounded-2xl border border-blue-200/80 bg-blue-50/80 px-4 py-2.5 text-sm font-semibold text-blue-900 shadow-[0_4px_16px_rgba(37,99,235,0.06)] ring-1 ring-blue-100/40 backdrop-blur-sm hover:bg-blue-100/80">
+                    {{ __('hub.billing.export_test_data') }}
+                </a>
+                <a href="{{ route('exports.master') }}"
+                   class="inline-flex items-center rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-[0_4px_16px_rgba(37,99,235,0.06)] ring-1 ring-blue-100/30 backdrop-blur-sm hover:bg-blue-50/50 hover:text-blue-800">
+                    {{ __('hub.billing.export_excel') }}
+                </a>
+            </div>
+            @endif
         </div>
 
         <div class="mt-8 grid gap-6 md:grid-cols-2">

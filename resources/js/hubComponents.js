@@ -24,21 +24,43 @@ function str(obj, key, fallback = '') {
     return obj && typeof obj[key] === 'string' ? obj[key] : fallback;
 }
 
+/**
+ * @param {string} raw
+ * @returns {{ mode: 'person', personalId: string } | { mode: 'vehicle', body: Record<string, string>, recentKind: 'vin' | 'plate' } | null}
+ */
+function detectSearchIntent(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) {
+        return null;
+    }
+
+    const compact = trimmed.replace(/\s/g, '');
+    const digitsOnly = /^\d+$/.test(compact);
+
+    if (digitsOnly && compact.length >= 9 && compact.length <= 11) {
+        return { mode: 'person', personalId: compact };
+    }
+
+    const vinCandidate = compact.toUpperCase();
+    if (vinCandidate.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/.test(vinCandidate)) {
+        return { mode: 'vehicle', body: { vin: vinCandidate }, recentKind: 'vin' };
+    }
+
+    const plate = trimmed.replace(/\s+/g, ' ');
+
+    return { mode: 'vehicle', body: { plate_number: plate }, recentKind: 'plate' };
+}
+
 document.addEventListener('alpine:init', () => {
     Alpine.data('hubSearch', (strings = {}) => ({
         strings,
         query: '',
-        searchType: 'vin',
         loading: false,
         results: null,
         error: '',
         recent: [],
 
         init() {
-            const p = new URLSearchParams(window.location.search);
-            if (p.get('tab') === 'person') {
-                this.searchType = 'person_id';
-            }
             this.loadRecent();
         },
 
@@ -57,27 +79,20 @@ document.addEventListener('alpine:init', () => {
             localStorage.setItem(RECENT_KEY, JSON.stringify(next));
         },
 
-        labelForType() {
-            if (this.searchType === 'person_id') {
-                return str(this.strings, 'label_personal_id');
-            }
-
-            return this.searchType === 'vin' ? str(this.strings, 'label_vin') : str(this.strings, 'label_plate');
+        unifiedLabel() {
+            return str(this.strings, 'label_unified') || str(this.strings, 'heading');
         },
 
-        placeholderForType() {
-            if (this.searchType === 'person_id') {
-                return str(this.strings, 'placeholder_person');
-            }
-
-            return this.searchType === 'vin' ? str(this.strings, 'placeholder_vin') : str(this.strings, 'placeholder_plate');
+        unifiedPlaceholder() {
+            return str(this.strings, 'placeholder_unified');
         },
 
         async performSearch() {
             this.error = '';
             this.results = null;
             const q = this.query.trim();
-            if (!q) {
+            const intent = detectSearchIntent(q);
+            if (!intent) {
                 this.error = str(this.strings, 'enter_value');
 
                 return;
@@ -86,17 +101,17 @@ document.addEventListener('alpine:init', () => {
             this.loading = true;
 
             try {
-                if (this.searchType === 'person_id') {
+                if (intent.mode === 'person') {
                     const { data } = await window.axios.post(
                         '/api/v1/search/person',
-                        { personal_id: q },
+                        { personal_id: intent.personalId },
                         { headers: searchHeaders() },
                     );
                     this.results = data;
                     emitBalanceUpdate(data.balance_snapshot);
                     this.saveRecent({
-                        key: `person:${q}`,
-                        label: q,
+                        key: `person:${intent.personalId}`,
+                        label: intent.personalId,
                         sub: data.driver?.full_name ?? str(this.strings, 'person_fallback'),
                         type: 'person',
                         ts: Date.now(),
@@ -106,17 +121,16 @@ document.addEventListener('alpine:init', () => {
                     return;
                 }
 
-                const body = this.searchType === 'vin' ? { vin: q } : { plate_number: q };
-
-                const { data } = await window.axios.post('/api/v1/search/vehicle', body, { headers: searchHeaders() });
+                const { data } = await window.axios.post('/api/v1/search/vehicle', intent.body, { headers: searchHeaders() });
 
                 this.results = data;
                 emitBalanceUpdate(data.balance_snapshot);
 
                 const v = data.vehicle;
+                const qKey = intent.recentKind === 'vin' ? intent.body.vin : intent.body.plate_number;
                 this.saveRecent({
-                    key: `vehicle:${this.searchType}:${q}`,
-                    label: this.searchType === 'vin' ? v.vin : v.plate_number,
+                    key: `vehicle:${intent.recentKind}:${qKey}`,
+                    label: intent.recentKind === 'vin' ? v.vin : v.plate_number,
                     sub: `${v.plate_number} · ${v.vin}`,
                     type: 'vehicle',
                     ts: Date.now(),

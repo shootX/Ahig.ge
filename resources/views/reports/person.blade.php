@@ -16,7 +16,7 @@
                     <p class="text-xs font-medium uppercase tracking-wide text-slate-500">{{ __('hub.reports.driver_label') }}</p>
                     <h1 class="mt-1 text-3xl font-bold text-slate-900">{{ $driver->full_name }}</h1>
                     <p class="mt-2 font-mono text-sm text-slate-600">{{ __('hub.reports.personal_id') }}: {{ $driver->personal_id }}</p>
-                    <a href="{{ route('search.index', ['tab' => 'person']) }}" class="mt-4 inline-block text-sm font-medium text-blue-600 hover:text-blue-500">{{ __('hub.reports.search_again') }}</a>
+                    <a href="{{ route('search.index') }}" class="mt-4 inline-block text-sm font-medium text-blue-600 hover:text-blue-500">{{ __('hub.reports.search_again') }}</a>
                 </div>
 
                 <div class="flex flex-col items-center">

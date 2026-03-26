@@ -66,6 +66,11 @@ class DatabaseSeeder extends Seeder
         foreach (self::COMPANY_NAMES as $idx => $name) {
             $companies->push(Company::query()->create([
                 'name' => $name,
+                'legal_name' => $name.' LLC',
+                'identification_code' => (string) (400_000_000 + $idx),
+                'brand_name' => $name,
+                'legal_address' => 'Tbilisi, Georgia',
+                'phone' => '+9955'.$faker->numerify('#######'),
                 'api_token' => Str::lower(Str::random(48)).'-'.$idx,
                 'api_endpoint' => 'https://peer-hub.example.test/'.Str::slug($name).'/ingest',
                 'status' => true,

@@ -30,6 +30,10 @@
                     class="w-full rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                 {{ __('hub.auth.submit') }}
             </button>
+
+            <p class="text-center text-sm text-slate-600">
+                <a href="{{ route('register') }}" class="font-semibold text-blue-600 hover:text-blue-500">{{ __('hub.auth.sign_up_link') }}</a>
+            </p>
         </form>
     </div>
 @endsection

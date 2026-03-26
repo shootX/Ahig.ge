@@ -14,6 +14,11 @@ class CompaniesSheet implements FromCollection, WithHeadings, WithTitle
         return Company::query()->orderBy('id')->get()->map(fn (Company $c) => [
             $c->id,
             $c->name,
+            $c->legal_name,
+            $c->identification_code,
+            $c->brand_name,
+            $c->legal_address,
+            $c->phone,
             $c->api_token,
             $c->api_endpoint,
             $c->status ? 'yes' : 'no',
@@ -24,7 +29,7 @@ class CompaniesSheet implements FromCollection, WithHeadings, WithTitle
 
     public function headings(): array
     {
-        return ['id', 'name', 'api_token', 'api_endpoint', 'status', 'balance', 'created_at'];
+        return ['id', 'name', 'legal_name', 'identification_code', 'brand_name', 'legal_address', 'phone', 'api_token', 'api_endpoint', 'status', 'balance', 'created_at'];
     }
 
     public function title(): string

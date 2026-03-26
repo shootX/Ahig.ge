@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        $middleware->alias([
+            'platform.staff' => \App\Http\Middleware\EnsurePlatformStaff::class,
+        ]);
     })
     ->withSchedule(function (Schedule $schedule): void {
         $schedule->command('invoices:generate-monthly')
